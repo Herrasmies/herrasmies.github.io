@@ -14,7 +14,7 @@
 
 <title>Poker variance simulator</title>
 
-<script src="site_libs/header-attrs-2.18/header-attrs.js"></script>
+<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
@@ -34,8 +34,8 @@
 <script src="site_libs/navigation-1.1/codefolding.js"></script>
 <link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
 <script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
-<link href="site_libs/font-awesome-5.1.0/css/all.css" rel="stylesheet" />
-<link href="site_libs/font-awesome-5.1.0/css/v4-shims.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
 
 <style type="text/css">
   code{white-space: pre-wrap;}
@@ -290,7 +290,7 @@ $(document).ready(function () {
       <a href="videopoker_simulator.html">Videopokerisimulaattori (in Finnish)</a>
     </li>
     <li>
-      <a href="videopoker_simulator_eng.html">Video poker simulator (updated English version)</a>
+      <a href="videopoker_simulator_eng.html">Video poker simulator (English version)</a>
     </li>
     <li>
       <a href="winning_streak_simulation.html">Winning streak simulator</a>
@@ -341,9 +341,15 @@ variance_simulator &lt;- function(hands, winrate, SD, players, topbottom=F) {
   
   simulations = data.frame(nrow = 0)
   cumEV = cumsum(rep(winrate, hands))
+  # cumEV_cashout = cumsum(rep(winrate/100, hands)) #cashout effect visualization?
   cumSD = sqrt(cumsum(rep(SD^2, hands))) #first convert to variance, then convert the sum back to SD
+  # cumSD_cashout = sqrt(cumsum(rep((SD/100)^2, hands))) #cashout effect visualization?
+  # cashout_deduction &lt;- sample(c(0.99, 1), hands, replace = TRUE, prob = c(0.01, 0.99)) #every 100th hand will be multiplied by .99
+  # cumEV_cashout &lt;- cumEV_cashout*cashout_deduction #cashout calculation and visualization stuff
   lower &lt;- qnorm(0.025, cumEV, cumSD)
   upper &lt;- qnorm(0.975, cumEV, cumSD)
+  # lower_cashout &lt;- qnorm(0.025, cumEV_cashout, cumSD_cashout) #cashout calculation and visualization stuff
+  # upper_cashout &lt;- qnorm(0.975, cumEV_cashout, cumSD_cashout) #cashout calculation and visualization stuff
   confidence &lt;- data.frame(cbind(lower, upper))
   confidence$ID &lt;- seq.int(nrow(confidence))
   
@@ -431,18 +437,26 @@ visualized.</p>
   geom_point(size=2) +
   geom_text(aes(x = 500, label = key, color=profit), hjust = 0) +
   #geom_text(aes(x = 500, label = round(value, -2), color=profit), vjust = -0.30, hjust = 0) +
-  scale_color_manual(values=c(&quot;red&quot;, &quot;darkgreen&quot;, &quot;lightblue&quot;, &quot;salmon&quot;)) +
+  scale_color_manual(values=c(&quot;lightblue&quot;, &quot;salmon&quot;, &quot;darkgrey&quot;, &quot;darkgrey&quot;)) +
   transition_reveal(ID) +
   coord_cartesian(clip = &#39;off&#39;)
 
-animate(animation, duration = 25, fps = 10)</code></pre>
+animate(
+  animation,
+  duration = 20,
+  fps = 10,
+  width = 7,
+  height = 5,
+  units = &quot;in&quot;,
+  res = 96
+)</code></pre>
 <p><img
 src="poker_simulator_animation_files/figure-html/unnamed-chunk-2-1.gif" /><!-- --></p>
 <p>Below, I’ve rerun the simulation (hands = 50k, winrate = 1.5, SD of
 winrate = 75, players = 30) without animation, and visualized the entire
 spread of the observations.</p>
 <pre class="r"><code>variance_simulator(500, 1.5, 75, 30)</code></pre>
-<p><img src="poker_simulator_animation_files/figure-html/unnamed-chunk-3-1.png" width="672" /></p>
+<p><img src="poker_simulator_animation_files/figure-html/unnamed-chunk-3-1.png" alt="" width="672" /></p>
 <p>Credit: <a
 href="https://github.com/thomasp85/gganimate/wiki/Temperature-time-series"
 class="uri">https://github.com/thomasp85/gganimate/wiki/Temperature-time-series</a></p>

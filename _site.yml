@@ -1,5 +1,14 @@
 name: "Jussi Palomäki"
 output_dir: "."
+
+exclude:
+  - coinflip_simulator.Rmd
+  - esimerkki_veikkaukselle.Rmd
+  - esimerkki_veikkaukselle_old.Rmd
+  - poker_cashout_simulator.Rmd
+  - poker_simulator_shiny.Rmd
+  - videopoker_simulator_eng_OLD.Rmd
+  
 navbar:
   title: "Jussi Palomäki"
   left:
@@ -43,4 +52,3 @@ navbar:
 output:
   html_document:
     theme: flatly
-    css: 'styles.css'
