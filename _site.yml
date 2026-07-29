@@ -23,7 +23,7 @@ navbar:
           href: poker_simulator_animation.html
         - text: "Videopokerisimulaattori (in Finnish)"
           href: videopoker_simulator.html
-        - text: "Video poker simulator (updated English version)"
+        - text: "Video poker simulator (English version)"
           href: videopoker_simulator_eng.html
         - text: "Winning streak simulator"
           href: winning_streak_simulation.html
